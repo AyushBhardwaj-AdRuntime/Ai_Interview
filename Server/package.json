@@ -5,12 +5,15 @@
   "type": "commonjs",
   "scripts": {
     "dev": "nodemon server.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "node src/agent/orchestrator.test.js",
+    "test:integration": "node src/agent/phase3.test.js && node src/agent/phase4.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "",
+  "description": "Backend API, stage-based assessment orchestrator, and Gemini Live WebSocket server for MockHire.",
   "dependencies": {
     "@clerk/express": "^2.1.61",
     "@google/genai": "^2.11.0",

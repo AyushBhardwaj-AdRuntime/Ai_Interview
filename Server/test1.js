@@ -48,7 +48,7 @@ If a field is missing, use null.
 
 // curl "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent" \
 //   -H 'Content-Type: application/json' \
-//   -H 'X-goog-api-key: AQ.Ab8RN6L-SYR6YlRySuMYmwNiCgJdDEUu8f0ZRVM58-jEtA3kPA' \
+//   -H 'X-goog-api-key: <YOUR_GEMINI_API_KEY>' \
 //   -X POST \
 //   -d '{
 //     "contents": [

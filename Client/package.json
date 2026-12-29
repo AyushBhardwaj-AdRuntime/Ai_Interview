@@ -1,5 +1,6 @@
 {
   "name": "client",
+  "description": "React 19, TypeScript, and Vite frontend for MockHire.",
   "private": true,
   "version": "0.0.0",
   "type": "module",

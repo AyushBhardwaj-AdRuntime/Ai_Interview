@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  server-tests:
+    name: Server Unit & Integration Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: Server/package-lock.json
+      - name: Install Server dependencies
+        working-directory: Server
+        run: npm ci
+      - name: Run Server tests
+        working-directory: Server
+        run: npm test
+
+  client-build-and-lint:
+    name: Client Build & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: Client/package-lock.json
+      - name: Install Client dependencies
+        working-directory: Client
+        run: npm ci
+      - name: Build Client
+        working-directory: Client
+        run: npm run build
+      - name: Lint Client
+        working-directory: Client
+        run: npm run lint
+        continue-on-error: true
